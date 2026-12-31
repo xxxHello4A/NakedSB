@@ -1,6 +1,5 @@
 <div align="center">
 
-<!-- TODO: 替换为实际 banner / logo -->
 <img src="docs/assets/banner.png" alt="NakedSB" width="560">
 
 # NakedSB
@@ -71,12 +70,10 @@ NakedSB 只专注一件事：**把你自己的 sing-box 配置，安全、可预
 - 手动触发的连通诊断（本地入口 / DNS / 直连 / 经代理）与只读 `doctor` 自检
 - 可选外部面板（MetaCubeXD、zashboard 等，自行放置），随机密钥，仅监听本机回环地址
 
-<!-- TODO: 截图 / GIF -->
 <p align="center">
-  <img src="docs/assets/home.png" width="23%">
-  <img src="docs/assets/config.png" width="23%">
-  <img src="docs/assets/logs.png" width="23%">
-  <img src="docs/assets/settings.png" width="23%">
+  <img src="docs/assets/home.jpeg" alt="NakedSB 首页" width="32%">
+  <img src="docs/assets/config.jpeg" alt="NakedSB 配置" width="32%">
+  <img src="docs/assets/settings.jpeg" alt="NakedSB 设置" width="32%">
 </p>
 
 ## 🛡️ 设计承诺
