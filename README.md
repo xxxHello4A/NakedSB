@@ -8,14 +8,13 @@
 
 官方 sing-box 原版核心 · 事务式网络接管 · 不占用 VpnService · 离线 WebUI
 
-<!-- TODO: 仓库公开后把 OWNER 替换为实际用户名 -->
-[![Build](https://img.shields.io/github/actions/workflow/status/OWNER/NakedSB/build.yml?style=flat-square&label=build)](https://github.com/OWNER/NakedSB/actions/workflows/build.yml)
-[![Release](https://img.shields.io/github/v/release/OWNER/NakedSB?style=flat-square)](https://github.com/OWNER/NakedSB/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/xxxHello4A/NakedSB/build.yml?branch=main&style=flat-square&label=build)](https://github.com/xxxHello4A/NakedSB/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/xxxHello4A/NakedSB?style=flat-square)](https://github.com/xxxHello4A/NakedSB/releases)
 [![sing-box](https://img.shields.io/badge/sing--box-1.14.x-blue?style=flat-square)](https://github.com/SagerNet/sing-box)
 [![Root](https://img.shields.io/badge/KernelSU%20%7C%20APatch%20%7C%20Magisk-supported-green?style=flat-square)](#-环境要求)
 [![License](https://img.shields.io/badge/license-GPL--3.0-orange?style=flat-square)](LICENSE)
 
-[下载](https://github.com/OWNER/NakedSB/releases) · [快速上手](#-快速上手) · [工作原理](#-工作原理) · [常见问题](#-常见问题)
+[下载最新版](https://github.com/xxxHello4A/NakedSB/releases/latest) · [快速上手](#-快速上手) · [工作原理](#-工作原理) · [常见问题](#-常见问题)
 
 </div>
 
@@ -108,7 +107,7 @@ NakedSB 只专注一件事：**把你自己的 sing-box 配置，安全、可预
 
 ## 📦 快速上手
 
-1. **安装模块**：在 Root 管理器中刷入 `NakedSB-vX.Y.Z.zip`，然后重启。
+1. **安装模块**：从 [最新发行版](https://github.com/xxxHello4A/NakedSB/releases/latest) 的 Assets 下载模块安装包（例如 [NakedSB-v0.3.11.zip](https://github.com/xxxHello4A/NakedSB/releases/download/v0.3.11/NakedSB-v0.3.11.zip)），在 Root 管理器中刷入并重启。请勿刷入 GitHub 自动生成的 Source code 压缩包。
 2. **放入核心**（二选一）：
    - 把 sing-box 可执行文件放到 `/data/adb/sing-box/bin/sing-box`；
    - 或把下载好的官方压缩包放进 `/sdcard/Download`，在 WebUI 的「设置 → 核心管理」中一键安装。
@@ -157,11 +156,11 @@ sb mode hybrid|tproxy     # 停服后切换接管模式
 sb scope off|all|uid-list|exclude
 sb tether on|off
 sb update | rollback config
-sb core-list | core-install <文件名>
+sb core-list              # 列出可安装的本地核心
 sb logs --category net --tail 200
 ```
 
-完整命令见 `sb --help`。
+安装本地核心时，先运行 `sb core-list`，再运行 `sb core-install` 并在命令后加上列表中的实际文件名。完整用法见 `sb --help`。
 
 ## 📁 目录结构
 
@@ -232,12 +231,13 @@ sh /data/adb/modules/NakedSB/uninstall.sh --purge-data
 
 - **持续集成**：每次提交都由 GitHub Actions 执行 `gofmt` / `go vet` / Go 单元与集成测试（近 400 个测试函数）、WebUI 行为测试、安装与卸载探针、管理器 CLI 契约测试、sing-box 配置字段同步检查，并构建 arm64 安装包、生成 `SHA256SUMS.txt`。
 - **配置兼容**：sing-box 1.14.10 的路由 / DNS 条件字段表固定在测试中，核心升级时漏改会直接导致测试失败。
-- **真机验证**：作者已在日常设备上连续使用数周。
+### 真机运行记录
 
-<!-- TODO: 补充真机兼容表，欢迎用户提交 -->
-| 机型 | Android | 内核 | Root 方案 | 模式 | 结果 |
+| 模块版本 | Root 方案 | sing-box 核心 | 接管模式 | 接管范围 | 验证结果 |
 |---|---|---|---|---|---|
-| TODO | TODO | TODO | TODO | hybrid | ✅ |
+| v0.3.11 | KernelSU | 1.14.12 | hybrid（混合模式） | 全部应用 | [首页](docs/assets/home.jpeg)显示运行正常、已核验接管，[配置页](docs/assets/config.jpeg)显示配置已应用 |
+
+欢迎通过 [GitHub Issues](https://github.com/xxxHello4A/NakedSB/issues/new) 补充兼容性记录。请注明机型、Android 版本、内核版本、Root 方案及版本、模块与核心版本、接管模式和实际运行结果。提交前请隐去订阅链接和密钥。
 
 ## 🛠️ 从源码构建
 
