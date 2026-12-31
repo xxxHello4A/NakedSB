@@ -1,0 +1,14 @@
+#!/system/bin/sh
+# NakedSB - 入口别名：等价于直接调用模块内的 manager 二进制。
+# 用法：sh /data/adb/modules/NakedSB/sb <verb> [args...]
+# 所有参数原样透传，不做字符串拼接。
+
+MODDIR=${MODDIR:-${0%/*}}
+[ -f "$MODDIR/module.prop" ] || MODDIR=/data/adb/modules/NakedSB
+
+MGR="$MODDIR/bin/manager"
+if [ ! -x "$MGR" ]; then
+	printf 'nakedsb: manager binary missing or not executable: %s\n' "$MGR" >&2
+	exit 127
+fi
+exec "$MGR" "$@"

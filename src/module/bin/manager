@@ -1,0 +1,12 @@
+NakedSB manager 二进制占位文件（打包时会被替换）
+==================================================
+
+本文件不是可执行程序，只是源码树占位，用来固定模块内路径。
+
+- 真实二进制由 `src/package.py` 从 `src/assets/manager` 注入，落到 zip 内的 `bin/manager`
+- 构建方式：在 `src/manager` 下执行
+    CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags='-s -w' -o ../assets/manager .
+- 安装后路径：`/data/adb/modules/NakedSB/bin/manager`
+- 入口别名：模块根目录的 `sb` 脚本（exec 本二进制，参数原样透传）
+- 若安装包中仍是本占位文件，说明是骨架包（`--skeleton`）：`customize.sh` 不会给它可执行权限，
+  `boot-completed.sh` 也不会拉起 daemon。
