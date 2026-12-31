@@ -82,3 +82,16 @@ jobs:
           files: |
             dist/NakedSB-*.zip
             dist/SHA256SUMS.txt
+
+      - name: 按发布提交创建版本并上传安装包
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version=//p' src/module/module.prop)
+          [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$(jq -r '.head_commit.message' "$GITHUB_EVENT_PATH")" == "Release $version" ]]
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          gh release create "$version" "dist/NakedSB-$version.zip" dist/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "NakedSB $version" \
+            --notes "适用于 Android ARM64 的 NakedSB 模块。请下载 NakedSB-$version.zip 安装。模块不内置 sing-box 核心，需自行提供。"

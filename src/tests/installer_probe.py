@@ -658,27 +658,25 @@ def uninstall_checks(root: Path, tmp: Path):
           r8b.returncode == 0 and not (sb8.data / 'run').exists(), r8b.stdout + r8b.stderr)
 
     # 8) 没有 timeout 命令时走内置超时分支
-    busybox = shutil.which('busybox')
-    if busybox:
-        fakebin = tmp / 'fakebin'
-        fakebin.mkdir(parents=True, exist_ok=True)
-        for applet in ('sh', 'cat', 'tr', 'rm', 'rmdir', 'sleep', 'kill', 'mkdir', 'chmod',
-                       'head', 'od', 'flock', 'true'):
-            link = fakebin / applet
-            if not link.exists():
-                link.symlink_to(busybox)
-        sb5 = Sandbox(root, tmp / 'un-notimeout')
-        prepare_full(sb5)
-        sb5.install_manager_stub()
-        env = dict(os.environ)
-        env['PATH'] = str(fakebin)
-        r5 = subprocess.run(['/bin/sh', str(sb5.mod / 'uninstall.sh')], cwd=tmp, env=env,
-                            capture_output=True, text=True)
-        check('PATH 无 timeout 时卸载仍成功', r5.returncode == 0, r5.stdout + r5.stderr)
-        check('PATH 无 timeout 时仍清理运行状态',
-              not (sb5.data / 'run' / 'state.json').exists(), r5.stdout)
-    else:
-        print('SKIP  PATH 无 timeout 分支（未找到 busybox）')
+    # 只隔离 timeout，使用宿主机实际提供的命令，避免依赖 BusyBox 的编译选项。
+    fakebin = tmp / 'fakebin'
+    fakebin.mkdir(parents=True, exist_ok=True)
+    for name in ('sh', 'cat', 'tr', 'rm', 'rmdir', 'sleep', 'mkdir', 'chmod',
+                 'head', 'od', 'flock', 'true'):
+        executable = shutil.which(name)
+        if not executable:
+            raise RuntimeError(f'卸载测试缺少命令 {name}')
+        (fakebin / name).symlink_to(executable)
+    sb5 = Sandbox(root, tmp / 'un-notimeout')
+    prepare_full(sb5)
+    sb5.install_manager_stub()
+    env = dict(os.environ)
+    env['PATH'] = str(fakebin)
+    r5 = subprocess.run(['/bin/sh', str(sb5.mod / 'uninstall.sh')], cwd=tmp, env=env,
+                        capture_output=True, text=True)
+    check('PATH 无 timeout 时卸载仍成功', r5.returncode == 0, r5.stdout + r5.stderr)
+    check('PATH 无 timeout 时仍清理运行状态',
+          not (sb5.data / 'run' / 'state.json').exists(), r5.stdout)
 
 
 def boot_checks(root: Path, tmp: Path):
