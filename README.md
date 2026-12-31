@@ -71,9 +71,10 @@ NakedSB 只专注一件事：**把你自己的 sing-box 配置，安全、可预
 - 可选外部面板（MetaCubeXD、zashboard 等，自行放置），随机密钥，仅监听本机回环地址
 
 <p align="center">
-  <img src="docs/assets/home.jpeg" alt="NakedSB 首页" width="32%">
-  <img src="docs/assets/config.jpeg" alt="NakedSB 配置" width="32%">
-  <img src="docs/assets/settings.jpeg" alt="NakedSB 设置" width="32%">
+  <img src="docs/assets/home.jpeg" alt="NakedSB 首页" width="23%">
+  <img src="docs/assets/config.jpeg" alt="NakedSB 配置" width="23%">
+  <img src="docs/assets/logs.jpeg" alt="NakedSB 日志" width="23%">
+  <img src="docs/assets/settings.jpeg" alt="NakedSB 设置" width="23%">
 </p>
 
 ## 🛡️ 设计承诺
